@@ -1,0 +1,14 @@
+database:
+  host: localhost
+  port: 5432
+  user: postgres
+  password: password
+  name: myapp
+  sslmode: disable
+
+server:
+  port: 8080
+  gin_mode: debug
+
+logging:
+  level: debug
