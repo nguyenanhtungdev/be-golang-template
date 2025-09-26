@@ -9,22 +9,21 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/rs/zerolog"
-	"github.com/rs/zerolog/log"
-
-	"github.com/nguyentung/be/internal/config"
+	"github.com/nguyenanhtungdev/golang-library/config"
+	"github.com/nguyenanhtungdev/golang-library/database"
 	"github.com/nguyentung/be/internal/controller"
 	"github.com/nguyentung/be/internal/middleware"
 	"github.com/nguyentung/be/internal/repository"
 	"github.com/nguyentung/be/internal/service"
-	"github.com/nguyentung/be/internal/util"
+	"github.com/rs/zerolog"
+	"github.com/rs/zerolog/log"
 )
 
 func main() {
 	cfg := config.Load()
 	setupLogger(cfg.LogLevel)
 
-	db, err := util.ConnectDatabase(cfg)
+	db, err := database.ConnectDatabase(cfg)
 	if err != nil {
 		log.Fatal().Err(err).Msg("Failed to connect to database")
 	}
