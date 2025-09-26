@@ -1,6 +1,9 @@
 # Build stage
 FROM golang:1.23-alpine AS builder
 
+# Cài git để go mod download hoạt động
+RUN apk add --no-cache git
+
 WORKDIR /app
 
 # Copy go mod files
@@ -29,8 +32,6 @@ COPY --from=builder /app/main .
 COPY --from=builder /app/config ./config
 # COPY --from=builder /app/.env .
 
-# Expose port
 EXPOSE 8080
 
-# Run the application
 CMD ["./main"]
