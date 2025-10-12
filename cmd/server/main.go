@@ -57,6 +57,7 @@ func main() {
 		port = "8080"
 	}
 
+	//Check if port from config is set
 	srv := &http.Server{
 		Addr:    ":" + port,
 		Handler: router,
